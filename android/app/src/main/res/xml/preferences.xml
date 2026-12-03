@@ -66,6 +66,13 @@
             app:icon="@drawable/ic_rumble" />
 
         <SwitchPreference
+            app:key="@string/preferences_always_hide_on_screen_controls_key"
+            app:title="@string/preferences_always_hide_on_screen_controls_title"
+            app:summary="@string/preferences_always_hide_on_screen_controls_summary"
+            app:defaultValue="false"
+            app:icon="@drawable/ic_gamepad" />
+
+        <SwitchPreference
             app:key="second_screen"
             app:title="@string/preferences_second_screen_title"
             app:summary="@string/preferences_second_screen_summary"

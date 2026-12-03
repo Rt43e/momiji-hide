@@ -302,6 +302,8 @@
     <string name="preferences_dualsense_enabled_summary">المشغّلات التكيّفية وشريط الإضاءة والاهتزاز اللمسي، الذي يعمل كاهتزاز. تحتاج المشغّلات التكيّفية إلى وحدة DualSense وإلى الوصول إلى جهاز HID الخاص بها</string>
     <string name="preferences_controller_headphones_title">سماعات الرأس على وحدة التحكم</string>
     <string name="preferences_controller_headphones_summary">تشغيل الصوت في سماعات الرأس الموصولة بوحدة DualSense أو DualShock 4 متصلة عبر USB، وإلا فعلى التلفزيون أو مكبّر صوت الهاتف</string>
+    <string name="preferences_always_hide_on_screen_controls_title">إخفاء أزرار التحكم على الشاشة دائمًا</string>
+    <string name="preferences_always_hide_on_screen_controls_summary">إخفاء أزرار التحكم باللمس حتى عند عدم توصيل وحدة تحكم فعلية. يطبق عند بدء البث.</string>
     <string name="preferences_touchscreen_touchpad_title">شاشة اللمس كلوحة لمس</string>
     <string name="preferences_touchscreen_touchpad_summary">استخدام منطقة البث كلوحة لمس</string>
     <string name="preferences_button_haptic_enabled_title">اهتزاز اللمس</string>

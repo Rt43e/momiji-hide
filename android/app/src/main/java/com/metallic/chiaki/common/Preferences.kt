@@ -101,6 +101,11 @@ class Preferences(context: Context)
 		get() = sharedPreferences.getBoolean(onScreenControlsEnabledKey, !isTv)
 		set(value) { sharedPreferences.edit().putBoolean(onScreenControlsEnabledKey, value).apply() }
 
+	val alwaysHideOnScreenControlsKey get() = resources.getString(R.string.preferences_always_hide_on_screen_controls_key)
+	var alwaysHideOnScreenControls
+		get() = sharedPreferences.getBoolean(alwaysHideOnScreenControlsKey, false)
+		set(value) { sharedPreferences.edit().putBoolean(alwaysHideOnScreenControlsKey, value).apply() }
+
 
 	/**
 	 * Whether Chiaki is offered as the home screen, which makes a TV box start into it

@@ -1,0 +1,59 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android and native build dependencies
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;35.0.0" "ndk;26.1.10909125" "cmake;3.22.1"
+          sudo apt-get update
+          sudo apt-get install -y protobuf-compiler
+          python3 -m venv "$RUNNER_TEMP/momiji-python"
+          "$RUNNER_TEMP/momiji-python/bin/python" -m pip install "protobuf==4.25.8"
+          echo "$RUNNER_TEMP/momiji-python/bin" >> "$GITHUB_PATH"
+
+      - name: Build and verify the installable release APK
+        working-directory: android
+        run: |
+          keystore="$RUNNER_TEMP/momiji-ci.p12"
+          export MOMIJI_CI_KEY_PASSWORD="$(openssl rand -hex 24)"
+          keytool -genkeypair -keystore "$keystore" -storetype PKCS12 \
+            -storepass:env MOMIJI_CI_KEY_PASSWORD -alias momiji-ci -keyalg RSA -keysize 2048 \
+            -validity 10000 -dname "CN=Momiji Hide CI"
+          {
+            echo "chiakiKeystore=$keystore"
+            echo "chiakiKeystorePW=$MOMIJI_CI_KEY_PASSWORD"
+            echo "chiakiKeyAlias=momiji-ci"
+            echo "chiakiKeyPW=$MOMIJI_CI_KEY_PASSWORD"
+          } > local.properties
+
+          bash ./gradlew --no-daemon assembleFdroidRelease
+          apk=app/build/outputs/apk/fdroid/release/app-fdroid-release.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          cp "$apk" momiji-hide.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: momiji-hide-apk
+          path: android/momiji-hide.apk
+          if-no-files-found: error

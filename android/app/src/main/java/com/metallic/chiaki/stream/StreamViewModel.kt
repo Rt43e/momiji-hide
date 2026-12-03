@@ -23,7 +23,8 @@ class StreamViewModel(val application: Application, val connectInfo: ConnectInfo
 	// Turned on explicitly while a controller is connected, only for this stream
 	private var onScreenControlsWithController = false
 
-	private var _onScreenControlsVisible = MutableLiveData<Boolean>(preferences.onScreenControlsEnabled)
+	val alwaysHideOnScreenControls = preferences.alwaysHideOnScreenControls
+	private var _onScreenControlsVisible = MutableLiveData<Boolean>(!alwaysHideOnScreenControls && preferences.onScreenControlsEnabled)
 	/**
 	 * Hidden while a physical controller is connected, e.g. in DeX, where the stream is on a TV that can't be touched
 	 */
@@ -38,6 +39,8 @@ class StreamViewModel(val application: Application, val connectInfo: ConnectInfo
 
 	fun setOnScreenControlsEnabled(enabled: Boolean)
 	{
+		if(alwaysHideOnScreenControls)
+			return
 		if(controllerConnected)
 			onScreenControlsWithController = enabled
 		else
@@ -53,7 +56,8 @@ class StreamViewModel(val application: Application, val connectInfo: ConnectInfo
 
 	private fun updateOnScreenControlsVisible()
 	{
-		val visible = if(controllerConnected) onScreenControlsWithController else preferences.onScreenControlsEnabled
+		val visible = !alwaysHideOnScreenControls &&
+				(if(controllerConnected) onScreenControlsWithController else preferences.onScreenControlsEnabled)
 		if(_onScreenControlsVisible.value != visible)
 			_onScreenControlsVisible.value = visible
 	}

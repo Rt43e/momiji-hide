@@ -47,6 +47,7 @@ class DataStore(val preferences: Preferences): PreferenceDataStore()
 		preferences.buttonHapticEnabledKey -> preferences.buttonHapticEnabled
 		preferences.debandingEnabledKey -> preferences.debandingEnabled
 		preferences.upscalingEnabledKey -> preferences.upscalingEnabled
+		preferences.alwaysHideOnScreenControlsKey -> preferences.alwaysHideOnScreenControls
 		preferences.touchscreenTouchpadEnabledKey -> preferences.touchscreenTouchpadEnabled
 		preferences.secondScreenKey -> preferences.secondScreen
 		preferences.pictureInPictureKey -> preferences.pictureInPicture
@@ -65,6 +66,7 @@ class DataStore(val preferences: Preferences): PreferenceDataStore()
 			preferences.buttonHapticEnabledKey -> preferences.buttonHapticEnabled = value
 			preferences.debandingEnabledKey -> preferences.debandingEnabled = value
 			preferences.upscalingEnabledKey -> preferences.upscalingEnabled = value
+			preferences.alwaysHideOnScreenControlsKey -> preferences.alwaysHideOnScreenControls = value
 			preferences.touchscreenTouchpadEnabledKey -> preferences.touchscreenTouchpadEnabled = value
 			preferences.secondScreenKey -> preferences.secondScreen = value
 			preferences.pictureInPictureKey -> preferences.pictureInPicture = value

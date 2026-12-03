@@ -123,6 +123,11 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 		setContentView(binding.root)
 		window.decorView.setOnSystemUiVisibilityChangeListener(this)
 
+		if(viewModel.alwaysHideOnScreenControls)
+		{
+			binding.onScreenControlsSwitch.isGone = true
+			supportFragmentManager.findFragmentById(R.id.controlsFragment)?.view?.isGone = true
+		}
 		viewModel.onScreenControlsVisible.observe(this, Observer {
 			if(binding.onScreenControlsSwitch.isChecked != it)
 				binding.onScreenControlsSwitch.isChecked = it
@@ -338,7 +343,7 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 	 */
 	private fun updateSecondScreen()
 	{
-		val display = if(Preferences(this).secondScreen && started && !isInPictureInPictureMode)
+		val display = if(!viewModel.alwaysHideOnScreenControls && Preferences(this).secondScreen && started && !isInPictureInPictureMode)
 			SecondScreen.find(this, currentDisplayId())
 		else
 			null
@@ -574,7 +579,8 @@ class StreamActivity : AppCompatActivity(), View.OnSystemUiVisibilityChangeListe
 			binding.overlay.isGone = true
 		}
 		binding.statsTextView.isVisible = !isInPictureInPictureMode && Preferences(this).streamStatsEnabled
-		supportFragmentManager.findFragmentById(R.id.controlsFragment)?.view?.isVisible = !isInPictureInPictureMode
+		supportFragmentManager.findFragmentById(R.id.controlsFragment)?.view?.isVisible =
+			!isInPictureInPictureMode && !viewModel.alwaysHideOnScreenControls
 		binding.streamTouchpadView.isVisible = !isInPictureInPictureMode && Preferences(this).touchscreenTouchpadEnabled
 	}
 
